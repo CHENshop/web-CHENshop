@@ -31,12 +31,11 @@ jumlah = st.number_input("Jumlah Beli:", min_value=1, value=1)
 total = harga_akhir * jumlah
 st.subheader(f"Total Bayar: Rp {total:,}".replace(",", "."))
 
-nomor_wa = "6281234567890"
+nomor_wa = "6285277900123"
 
 if nama:
     pesan = f"Halo CHENshop, saya *{nama}* mau pesan:\n- Baju: {pilihan} (Ukuran {ukuran})\n- Jumlah: {jumlah} pcs\n- Total: Rp {total:,}".replace(",", ".")
     link_wa = f"https://wa.me/{nomor_wa}?text={urllib.parse.quote(pesan)}"
     st.link_button("📲 Pesan Sekarang via WhatsApp", link_wa)
 else:
-    st.warning("Isi Nama Pembeli dulu di atas untuk memunculkan tombol pesan WhatsApp ya!")
-
+    st.warning("Isi Nama Pembeli dulu di atas untuk memunculkan tombol pesan WhatsApp ya!"
