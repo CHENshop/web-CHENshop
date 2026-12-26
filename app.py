@@ -11,22 +11,20 @@ menu_baju = {
 }
 
 pilihan = st.selectbox("Pilih Model Baju:", list(menu_baju.keys()))
-harga = menu_baju[pilihan]
-st.info(f"Harga Satuan: Rp {harga:,}".replace(",", "."))
+harga_dasar = menu_baju[pilihan]
 
 nama = st.text_input("Nama Pembeli:")
 ukuran = st.selectbox("Pilih Ukuran:", ["S", "M", "L", "XL"])
-jumlah = st.number_input("Jumlah Beli:", min_value=1, value=1)
 
-total = harga * jumlah
-st.subheader(f"Total Bayar: Rp {total:,}".replace(",", "."))
-
-# Ganti angka 6281234567890 di bawah ini dengan nomor WA Mama (pakai awalan 62)
-nomor_wa = "6281234567890"
-
-if nama:
-    pesan = f"Halo CHENshop, saya *{nama}* mau pesan:\n- Baju: {pilihan} (Ukuran {ukuran})\n- Jumlah: {jumlah} pcs\n- Total: Rp {total:,}".replace(",", ".")
-    link_wa = f"https://wa.me/{nomor_wa}?text={urllib.parse.quote(pesan)}"
-    st.link_button("📲 Pesan Sekarang via WhatsApp", link_wa)
+# Logika Aljabar & Pencabangan Tambahan Harga Ukuran
+if ukuran == "L":
+    tambahan = 5000
+elif ukuran == "XL":
+    tambahan = 10000
 else:
-    st.warning("Isi Nama Pembeli dulu di atas untuk memunculkan tombol pesan WhatsApp ya!")
+    tambahan = 0
+
+harga_akhir = harga_dasar + tambahan
+st.info(f"Harga Satuan (Ukuran {ukuran}): Rp {harga_akhir:,}".replace(",", "."))
+
+jumla…
