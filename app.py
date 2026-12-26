@@ -38,4 +38,4 @@ if nama:
     link_wa = f"https://wa.me/{nomor_wa}?text={urllib.parse.quote(pesan)}"
     st.link_button("📲 Pesan Sekarang via WhatsApp", link_wa)
 else:
-    st.warning("Isi Nama Pembeli dulu di atas untuk memunculkan tombol pesan WhatsApp ya!"
+    st.warning("Isi Nama Pembeli dulu di atas untuk memunculkan tombol pesan WhatsApp ya!")
