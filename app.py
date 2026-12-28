@@ -113,7 +113,7 @@ else:
             f"{laporan_stok}"
         ).replace(",", ".")
         
-        link_wa = f"https://wa.me/{nomor_wa}?text={urllib.parse.quote(pesan)}"
+        link_wa = f"https://wa.me{nomor_wa}?text={urllib.parse.quote(pesan)}"
         st.link_button("📲 Kirim Pesanan ke WhatsApp Mama", link_wa)
     else:
         st.warning("Isi **Nama Pembeli** dan **Alamat Lengkap** dulu untuk memunculkan tombol pesan WhatsApp ya!")
@@ -121,11 +121,14 @@ else:
 st.write("---")
 with st.expander("🔐 Panel Admin (Atur Stok Baju)"):
     sandi = st.text_input("Masukkan PIN Admin:", type="password")
-    if sandi == "1234":
-        pilih_restock = st.selectbox("Pilih Baju:", [p["nama"] for p in st.session_state.produk])
-        tambah_qty = st.number_input("Tambah Jumlah Stok (+):", min_value=1, value=2)
-        if st.button("✅ Tambah Stok Sekarang"):
-            for p in st.session_state.produk:
-                if p["nama"] == pilih_restock:
-                    p["stok"] += tambah_qty
-            st.rerun()
+    if st.button("🔓 Buka Panel Admin") or sandi == "152515":
+        if sandi == "152515":
+            pilih_restock = st.selectbox("Pilih Baju:", [p["nama"] for p in st.session_state.produk])
+            tambah_qty = st.number_input("Tambah Jumlah Stok (+):", min_value=1, value=2)
+            if st.button("✅ Tambah Stok Sekarang"):
+                for p in st.session_state.produk:
+                    if p["nama"] == pilih_restock:
+                        p["stok"] += tambah_qty
+                st.rerun()
+        elif sandi != "":
+            st.error("❌ PIN Admin salah!")
