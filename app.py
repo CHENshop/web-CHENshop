@@ -7,10 +7,12 @@ st.info("🔥 **PROMO SPESIAL:** Beli minimal **5 pcs baju** (boleh campur model
 
 if "produk" not in st.session_state:
     st.session_state.produk = [
-        {"nama": "Kaos Polos Premium", "harga": 50000, "stok": 5, "foto": "https://unsplash.com"},
-        {"nama": "Kemeja Katun Casual", "harga": 85000, "stok": 5, "foto": "https://unsplash.com"},
-        {"nama": "Celana Panjang Santai", "harga": 95000, "stok": 5, "foto": "https://unsplash.com"},
-        {"nama": "Jaket Hoodie Harian", "harga": 120000, "stok": 5, "foto": "https://unsplash.com"}
+        {
+            "nama": "AF2586 Setelan HP Cheongsam",
+            "harga": 200000,
+            "stok": 5,
+            "foto": "https://unsplash.com"
+        }
     ]
 
 if "keranjang" not in st.session_state:
@@ -25,7 +27,7 @@ for index, item in enumerate(st.session_state.produk):
         
         if item["stok"] > 0:
             st.caption(f"📦 Sisa Stok: **{item['stok']} pcs**")
-            warna = st.selectbox("Warna:", ["Hitam", "Putih", "Navy", "Abu-abu", "Sesuai Foto"], key=f"wrn_{index}")
+            warna = st.selectbox("Warna:", ["Merah", "Hitam", "Putih", "Navy", "Sesuai Foto"], key=f"wrn_{index}")
             ukuran = st.selectbox("Ukuran:", ["S", "M", "L", "XL"], key=f"uk_{index}")
             jumlah = st.number_input("Jumlah:", min_value=1, max_value=item["stok"], value=1, key=f"jml_{index}")
             
@@ -88,7 +90,6 @@ else:
     alamat = st.text_area("Alamat Lengkap / Patokan Rumah:")
     pembayaran = st.selectbox("Rencana Pembayaran:", ["Transfer Bank", "DANA / OVO / GoPay", "Bayar di Tempat (COD)"])
 
-    # Cek laporan stok otomatis untuk dikirim ke WA Mama
     laporan_stok = ""
     for p in st.session_state.produk:
         if p["stok"] == 0:
@@ -96,7 +97,7 @@ else:
         elif p["stok"] <= 2:
             laporan_stok += f"\n⚠️ INFO STOK: {p['nama']} menipis (sisa {p['stok']} pcs)"
 
-    nomor_wa = "6281234567890"  # Ganti dengan nomor WA Mama
+    nomor_wa = "6285277900123"
 
     if nama_pembeli and alamat:
         pesan = (
@@ -127,4 +128,4 @@ with st.expander("🔐 Panel Admin (Atur Stok Baju)"):
             for p in st.session_state.produk:
                 if p["nama"] == pilih_restock:
                     p["stok"] += tambah_qty
-            st.rerun() 
+            st.rerun()
