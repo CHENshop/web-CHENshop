@@ -113,7 +113,7 @@ else:
             f"{laporan_stok}"
         ).replace(",", ".")
         
-        link_wa = f"https://wa.me{nomor_wa}?text={urllib.parse.quote(pesan)}"
+        link_wa = f"https://wa.me/{nomor_wa}?text={urllib.parse.quote(pesan)}"
         st.link_button("📲 Kirim Pesanan ke WhatsApp Mama", link_wa)
     else:
         st.warning("Isi **Nama Pembeli** dan **Alamat Lengkap** dulu untuk memunculkan tombol pesan WhatsApp ya!")
